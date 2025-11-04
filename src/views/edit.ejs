@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('layouts/header'); -%>
+
+  <body>
+
+    <%- include('layouts/navbar'); -%>
+
+
+      <!-- Page Header -->
+      <header class="masthead" style="background-image: url('/assets/img/contact-bg.jpg')">
+        <div class="overlay"></div>
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 col-md-10 mx-auto">
+              <div class="page-heading">
+                <h1>Edit Post</h1>
+                <span class="subheading">Update your blog post content</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 col-md-10 mx-auto">
+            <form id="editPostForm">
+              <input type="hidden" id="postId" value="<%= blogpost._id %>">
+              <div class="control-group">
+                <div class="form-group floating-label-form-group controls">
+                  <label>Title</label>
+                  <input type="text" class="form-control" placeholder="Title" id="title" name="title"
+                    value="<%= blogpost.title %>" required>
+                </div>
+              </div>
+              <div class="control-group">
+                <div class="form-group floating-label-form-group controls">
+                  <label>Body</label>
+                  <textarea rows="10" class="form-control" placeholder="Blogpost" id="body" name="body"
+                    required><%= blogpost.body %></textarea>
+                </div>
+              </div>
+              <br>
+              <div id="message" class="alert" style="display: none;"></div>
+              <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary" id="submitButton">
+                  <span class="button-text">Update Post</span>
+                  <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                </button>
+                <a href="/post/<%= blogpost._id %>" class="btn btn-secondary">Cancel</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+
+      <%- include('layouts/footer'); -%>
+
+        <%- include('layouts/scripts'); -%>
+
+  </body>
+
+</html>
